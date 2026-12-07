@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { createStarterProject } from './model/defaults';
+import { createStarterProject, migrateProject } from './model/defaults';
 import { loadBuiltinFonts, loadProjectFonts } from './render/fonts';
 import { clearMeasureCache } from './render/textLayout';
 import { folderWatcher } from './store/folderWatch';
-import { loadLastProject, saveToBrowser } from './store/persistence';
+import { loadBrowserProject, loadLastProject, saveToBrowser } from './store/persistence';
 import { getActiveTemplate, getPreviewCard, useStore } from './store/store';
 import { copySelected, deleteSelected, duplicateCard, duplicateSelected, groupSelected, nudgeSelected, pasteClipboard, ungroup } from './ui/actions';
 import { Canvas } from './ui/Canvas';
@@ -22,7 +22,15 @@ function useBoot() {
       await loadBuiltinFonts();
       let p = null;
       try {
-        p = await loadLastProject();
+        if (new URLSearchParams(window.location.search).get('example') === 'rogue') {
+          const response = await fetch(new URL('./examples/equipment-trial/rogue.boosterpack', window.location.href));
+          if (!response.ok) throw new Error('Could not fetch Rogue example');
+          const raw = await response.json();
+          if (raw.version !== 1 || !Array.isArray(raw.templates)) throw new Error('Invalid example project');
+          p = await loadBrowserProject(raw.id) ?? migrateProject(raw);
+        } else {
+          p = await loadLastProject();
+        }
       } catch (e) {
         console.warn('Could not load saved project', e);
       }
