@@ -22,17 +22,23 @@ function useBoot() {
       await loadBuiltinFonts();
       let p = null;
       try {
-        if (new URLSearchParams(window.location.search).get('example') === 'rogue') {
-          const response = await fetch(new URL('./examples/equipment-trial/rogue.boosterpack', window.location.href));
-          if (!response.ok) throw new Error('Could not fetch Rogue example');
+        const requested = new URLSearchParams(window.location.search).get('project')
+          ?? (new URLSearchParams(window.location.search).get('example') === 'rogue' ? 'equipment-trial/rogue' : null);
+        if (requested) {
+          if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(requested)) throw new Error('Invalid shared project path');
+          const response = await fetch(new URL('./examples/' + requested + '.boosterpack', window.location.href), { cache: 'no-cache' });
+          if (!response.ok) throw new Error('Could not fetch shared project');
           const raw = await response.json();
-          if (raw.version !== 1 || !Array.isArray(raw.templates)) throw new Error('Invalid example project');
+          if (raw.version !== 1 || !Array.isArray(raw.templates) || !Array.isArray(raw.cards) || typeof raw.id !== 'string') throw new Error('Invalid shared project');
+          // Keep existing local edits; shared revisions use distinct project IDs.
           p = await loadBrowserProject(raw.id) ?? migrateProject(raw);
         } else {
           p = await loadLastProject();
         }
       } catch (e) {
-        console.warn('Could not load saved project', e);
+        console.warn('Could not load requested project', e);
+        try { p = await loadLastProject(); } catch { /* use starter project */ }
+        useStore.getState().showToast('Could not open requested project; opened local workspace instead.', 'error');
       }
       if (!p) p = createStarterProject();
       await loadProjectFonts(p.fonts);
