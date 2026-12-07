@@ -20,6 +20,22 @@ have is reused, and one undo reverses the whole import.
 
 Your work **autosaves in the browser** as you go. Use **File → Save** to keep a `.boosterpack` project file. It's a single file with every image and font embedded, so you can back it up or move it to another computer.
 
+## Publish it on GitHub Pages
+
+The app is a static site, so GitHub Pages can host it. Everything still runs in each visitor's browser and nothing is
+uploaded: every visitor gets their own projects, saved in their own browser.
+
+1. Create an empty repository on GitHub (free accounts need it to be public for Pages).
+2. Push this folder to its `main` branch.
+3. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Every push to `main` then builds and publishes the app (`.github/workflows/deploy-pages.yml`) to
+`https://<your-username>.github.io/<repository>/`. The **Actions** tab shows each run. The build uses relative paths, so it also
+works from a custom domain or any other static host: upload the `dist` folder that `npm run build` creates.
+
+Projects saved in the browser on the published site are separate from the ones you use locally on `localhost`. To move a project
+between them, use **Save** to get a `.boosterpack` file and **Open** it on the other side.
+
 ## How it fits together
 
 | Concept | What it does |

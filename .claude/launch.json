@@ -4,8 +4,25 @@
     {
       "name": "boosterpack",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5178
+    },
+    {
+      "name": "pages-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--base",
+        "/BoosterPack/",
+        "--port",
+        "4179",
+        "--strictPort"
+      ],
+      "port": 4179
     }
   ]
 }
