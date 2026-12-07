@@ -28,6 +28,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Include editable example projects
+        run: |
+          mkdir -p dist/examples/equipment-trial
+          cp examples/equipment-trial/rogue.boosterpack dist/examples/equipment-trial/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
