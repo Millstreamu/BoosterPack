@@ -37,3 +37,9 @@ Use a single D20 against a target number, normally placing one hit marker on a s
 ## Hybrid defence (creator-approved direction)
 
 Armour provides passive benefits, shields are reactive, and quick actions may provide situational reactions. Exact effects, roll thresholds, timing and usage limits remain open. Proposed initial prototype: one defensive reaction per incoming attack; armour may modify eligible defensive rolls. Examples: Leather Armour +1 dodge, Plate Armour +2 block, Iron Shield block on 10+, Sidestep evade on 13+. These examples are not approved final rules.
+
+## Equipment usage (creator-approved direction)
+
+Staple equipment is reusable; stronger equipment is primarily exhaustible. Exact refresh timing and whether failed attempts exhaust equipment are undecided. Proposed physical tracking: rotate exhausted cards 90 degrees and return upright when refreshed. Passive armour may remain active without exhaustion unless a specific effect says otherwise. Collected consumables may have separate usage rules; not yet decided.
+
+Prototype examples (not approved final values): Iron Sword 9+ for one hit reusable; Greatsword 12+ for two hits exhaustible; Iron Shield 10+ to prevent one hit reusable; Tower Shield 6+ to prevent one hit exhaustible; Firebolt 10+ for one fire hit reusable; Fireball 13+ for two fire hits exhaustible.
