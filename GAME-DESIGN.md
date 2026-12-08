@@ -7,6 +7,8 @@
 - Each time a player moves, draw a card from an encounter deck. Encounters may be loot, monsters, traps or events.
 - Monster encounters use turn-based combat: characters act first, then the monster.
 - On their turn, a player chooses an action such as attacking, using an equippable ability or using an item collected during the adventure.
+- Monsters also use hit markers to track damage. Monster hit capacities are not yet decided.
+- A twenty-sided die (D20) resolves attack success and other chance-based outcomes, with a D&D-inspired feel.
 - Characters die on their third hit. Tokens track hits and there are ways to remove hits. Avoid a conventional character HP bookkeeping system.
 - Character cards have two abilities/passives, primarily equipment synergies, sometimes combat-related.
 - Monster cards are predominantly artwork; a separate monster book drives monster behaviour, how to defeat it, strengths and weaknesses.
@@ -17,7 +19,7 @@ Simple geometric character art, blocky gradients, limited palettes, small circul
 
 ## Open decisions (not rules yet)
 
-- What determines whether a character attack succeeds and what defeats a monster? Dice, deterministic equipment effects, or another mechanism?
+- What D20 thresholds, modifiers, critical rules and monster hit capacities should apply? D20 resolution and monster hit markers are confirmed; exact values remain open.
 - How are monster targets chosen, and can nearby party members join a fight?
 - How do armour/shields prevent hits and how are hits removed?
 - How do equipped quick actions and magic differ from collected consumables? Are actions reusable, exhausted or discarded?
@@ -27,3 +29,7 @@ Simple geometric character art, blocky gradients, limited palettes, small circul
 ## Prototype guidance (proposals, not approved rules)
 
 Keep character abilities focused on meaningful equipment combinations. Avoid generic +damage rules until combat resolution is established. Make each monster's counterplay discoverable through the monster book. Existing starter cards are provisional and may contain mechanics that need revision after the combat rules are decided.
+
+## D20 combat proposals (not approved)
+
+Use a single D20 against a target number, normally placing one hit marker on a successful attack. Proposed difficulty scale: 5+, 8+, 11+, 14+, 17+. Consider variable monster hit capacities, equipment and weakness modifiers, and natural 1/20 rules. Keep arithmetic minimal and test hit prevention carefully with the three-hit character limit.
