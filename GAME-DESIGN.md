@@ -21,7 +21,7 @@ Simple geometric character art, blocky gradients, limited palettes, small circul
 
 - What D20 thresholds, modifiers, critical rules and monster hit capacities should apply? D20 resolution and monster hit markers are confirmed; exact values remain open.
 - How are monster targets chosen, and can nearby party members join a fight?
-- How do armour/shields prevent hits and how are hits removed?
+- How do individual armour/shield effects prevent hits, and how are hits removed? Hybrid defence is confirmed: armour passive, shields and eligible quick actions reactive.
 - How do equipped quick actions and magic differ from collected consumables? Are actions reusable, exhausted or discarded?
 - Starting equipment, timing of loot equipping/swapping, inventory capacity and trading.
 - Dungeon objective, movement order, exploration after combat, death consequences and victory/defeat conditions.
@@ -33,3 +33,7 @@ Keep character abilities focused on meaningful equipment combinations. Avoid gen
 ## D20 combat proposals (not approved)
 
 Use a single D20 against a target number, normally placing one hit marker on a successful attack. Proposed difficulty scale: 5+, 8+, 11+, 14+, 17+. Consider variable monster hit capacities, equipment and weakness modifiers, and natural 1/20 rules. Keep arithmetic minimal and test hit prevention carefully with the three-hit character limit.
+
+## Hybrid defence (creator-approved direction)
+
+Armour provides passive benefits, shields are reactive, and quick actions may provide situational reactions. Exact effects, roll thresholds, timing and usage limits remain open. Proposed initial prototype: one defensive reaction per incoming attack; armour may modify eligible defensive rolls. Examples: Leather Armour +1 dodge, Plate Armour +2 block, Iron Shield block on 10+, Sidestep evade on 13+. These examples are not approved final rules.
