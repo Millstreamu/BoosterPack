@@ -17,14 +17,18 @@ import { openFile, ProjectsDialog, saveFile, TopBar } from './ui/TopBar';
 
 function useBoot() {
   const [ready, setReady] = useState(false);
+  const [bootError, setBootError] = useState<string | null>(null);
   useEffect(() => {
     (async () => {
       await loadBuiltinFonts();
       let p = null;
+      const recovery = new URLSearchParams(window.location.search).get('recovery') === '1';
       try {
         const requested = new URLSearchParams(window.location.search).get('project')
           ?? (new URLSearchParams(window.location.search).get('example') === 'rogue' ? 'equipment-trial/rogue' : null);
-        if (requested) {
+        if (recovery) {
+          p = createStarterProject('Recovery workspace');
+        } else if (requested) {
           if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(requested)) throw new Error('Invalid shared project path');
           const response = await fetch(new URL('./examples/' + requested + '.boosterpack', window.location.href), { cache: 'no-cache' });
           if (!response.ok) throw new Error('Could not fetch shared project');
@@ -45,8 +49,12 @@ function useBoot() {
       clearMeasureCache();
       useStore.getState().setProject(p);
       setReady(true);
-    })();
+    })().catch((error) => {
+      console.error('BoosterPack startup failed', error);
+      setBootError(error instanceof Error ? error.message : String(error));
+    });
   }, []);
+  if (bootError) throw new Error(bootError);
   return ready;
 }
 
