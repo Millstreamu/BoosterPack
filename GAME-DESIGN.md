@@ -46,6 +46,10 @@ Prototype examples (not approved final values): Iron Sword 9+ for one hit reusab
 
 ## Equipment refresh (creator-approved direction)
 
-Most exhaustible equipment refreshes after combat. Some equipment has unique refresh triggers, such as taking a hit, inflicting a hit, healing/removing a hit marker, or other specific gameplay events. These triggers support equipment combinations and class identity. Exact timing, whether failed attempts exhaust a card, and whether an activation may trigger its own refresh are not yet decided.
+Most exhaustible equipment refreshes after combat. Some equipment has unique refresh triggers, such as taking a hit, inflicting a hit, healing/removing a hit marker, or other specific gameplay events. These triggers support equipment combinations and class identity. Exhaustible equipment exhausts even when its D20 roll fails (creator-confirmed). Exact trigger timing and whether an activation may trigger its own refresh remain open.
 
 Prototype guidance (not approved rules): print unusual refresh conditions directly on equipment cards; use a consistent refresh symbol. Consider preventing an equipment card from refreshing from its own activation to avoid unintended loops. Default after-combat refresh may be defined centrally in the rulebook to save card space.
+
+## Playtest production direction
+
+Creator confirmed that failed attempts still exhaust equipment. Prioritise creating a diverse playable prototype over resolving every edge case upfront. Card effects and numbers remain provisional unless explicitly approved.
