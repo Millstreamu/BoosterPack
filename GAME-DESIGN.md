@@ -43,3 +43,9 @@ Armour provides passive benefits, shields are reactive, and quick actions may pr
 Staple equipment is reusable; stronger equipment is primarily exhaustible. Exact refresh timing and whether failed attempts exhaust equipment are undecided. Proposed physical tracking: rotate exhausted cards 90 degrees and return upright when refreshed. Passive armour may remain active without exhaustion unless a specific effect says otherwise. Collected consumables may have separate usage rules; not yet decided.
 
 Prototype examples (not approved final values): Iron Sword 9+ for one hit reusable; Greatsword 12+ for two hits exhaustible; Iron Shield 10+ to prevent one hit reusable; Tower Shield 6+ to prevent one hit exhaustible; Firebolt 10+ for one fire hit reusable; Fireball 13+ for two fire hits exhaustible.
+
+## Equipment refresh (creator-approved direction)
+
+Most exhaustible equipment refreshes after combat. Some equipment has unique refresh triggers, such as taking a hit, inflicting a hit, healing/removing a hit marker, or other specific gameplay events. These triggers support equipment combinations and class identity. Exact timing, whether failed attempts exhaust a card, and whether an activation may trigger its own refresh are not yet decided.
+
+Prototype guidance (not approved rules): print unusual refresh conditions directly on equipment cards; use a consistent refresh symbol. Consider preventing an equipment card from refreshing from its own activation to avoid unintended loops. Default after-combat refresh may be defined centrally in the rulebook to save card space.
